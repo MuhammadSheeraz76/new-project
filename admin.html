@@ -1,0 +1,677 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | MS Enterprises</title>
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+
+  <main class="admin-container">
+
+    <section class="login-card" id="loginPanel">
+      <div class="admin-logo">MS</div>
+
+      <h1>Admin Login</h1>
+      <p class="subtitle">MS Enterprises Management Panel</p>
+
+      <form id="adminLoginForm">
+
+        <label for="adminEmail">Email Address</label>
+        <input
+          type="email"
+          id="adminEmail"
+          value="msenterprises4010@gmail.com"
+          required
+        >
+
+        <label for="adminPassword">Password</label>
+        <input
+          type="password"
+          id="adminPassword"
+          placeholder="Enter your password"
+          required
+        >
+
+        <button type="submit" id="loginButton">
+          Login to Dashboard
+        </button>
+
+        <p id="authMessage" role="status"></p>
+      </form>
+
+      <a href="index.html" class="back-link">
+        ← Back to Website
+      </a>
+    </section>
+
+    
+<section class="admin-layout" id="adminDashboard" hidden>
+
+  <aside class="admin-sidebar">
+    <div class="sidebar-brand">
+      <div class="admin-logo">MS</div>
+      <div>
+        <strong>MS ENTERPRISES</strong>
+        <small>ADMIN PANEL</small>
+      </div>
+    </div>
+
+    <nav class="admin-nav">
+      <button class="nav-item active" data-section="overview">Overview</button>
+      <button class="nav-item" data-section="products">Products</button>
+      <button class="nav-item" data-section="services">Services</button>
+      <button class="nav-item" data-section="projects">Projects</button>
+      <button class="nav-item" data-section="partners">Partners</button>
+      <button class="nav-item" data-section="team">Team Management</button>
+      <button class="nav-item" data-section="orders">Orders & Payments</button>
+      <button class="nav-item" data-section="inquiries">Contact Inquiries</button>
+      <button class="nav-item" data-section="settings">Website Settings</button>
+      <button type="button" class="nav-item" data-section="testimonials">
+  ⭐ Testimonials
+</button>
+    </nav>
+
+    <button id="logoutButton" class="logout-button">Logout</button>
+  </aside>
+
+  <main class="admin-main">
+
+    <header class="admin-topbar">
+      <div>
+        <h1>Dashboard</h1>
+        <p>Welcome back, <strong id="adminName"></strong></p>
+      </div>
+      <span id="loggedInEmail"></span>
+    </header>
+
+    <section class="dashboard-section active" id="panel-overview">
+      <h2>Overview</h2>
+      <p>Manage your MS Enterprises website from one place.</p>
+
+      <div class="dashboard-stats">
+        <div class="stat-card">
+          <span>Products</span>
+          <strong>Manage</strong>
+        </div>
+        <div class="stat-card">
+          <span>Services</span>
+          <strong>Manage</strong>
+        </div>
+        <div class="stat-card">
+          <span>Projects</span>
+          <strong>Manage</strong>
+        </div>
+        <div class="stat-card">
+          <span>Inquiries</span>
+          <strong>Manage</strong>
+        </div>
+      </div>
+    </section>
+
+    
+<section class="dashboard-section" id="panel-products">
+
+  <h2>Products Management</h2>
+  <p>Add, edit and manage your website products.</p>
+
+  <div class="management-card">
+    <h3 id="productFormTitle">Add New Product</h3>
+
+    <form id="productForm">
+
+      <label for="productName">Product Name</label>
+      <input
+        type="text"
+        id="productName"
+        placeholder="Enter product name"
+        required
+      >
+
+<label for="productType">Product Type</label>
+<select id="productType" required>
+  <option value="offline_software">Offline Software</option>
+  <option value="game">Game</option>
+  <option value="application">Application</option>
+  <option value="website_project">Website Project</option>
+  <option value="other">Other</option>
+</select>
+
+<label for="productPrice">Price (PKR)</label>
+<input
+  type="number"
+  id="productPrice"
+  min="0"
+  step="0.01"
+  value="0"
+  required
+>
+
+<label for="productVersion">Software Version</label>
+<input
+  type="text"
+  id="productVersion"
+  placeholder="Example: 1.0"
+>
+
+<label for="productFile">Upload Software / Game File</label>
+<input
+  type="file"
+  id="productFile"
+  accept=".zip,.exe,.msi,.apk,.7z,.rar"
+>
+
+<small class="upload-help">
+  Supported files: ZIP, EXE, MSI, APK, 7Z, RAR.
+  File will be stored privately.
+</small>
+
+      <label for="productShortDescription">Short Description</label>
+      <input
+        type="text"
+        id="productShortDescription"
+        placeholder="Short product introduction"
+      >
+
+      <label for="productDescription">Full Description</label>
+      <textarea
+        id="productDescription"
+        rows="4"
+        placeholder="Enter product details"
+      ></textarea>
+
+      <label for="productImage">Product Image URL</label>
+      <input
+        type="url"
+        id="productImage"
+        placeholder="https://example.com/image.png"
+      >
+
+      <label for="productStatus">Product Status</label>
+      <select id="productStatus" required>
+        <option value="featured">Featured</option>
+        <option value="available">Available</option>
+        <option value="coming_soon">Coming Soon</option>
+      </select>
+
+      <label for="productSortOrder">Display Order</label>
+      <input
+        type="number"
+        id="productSortOrder"
+        value="0"
+        min="0"
+      >
+
+      <label class="publish-option">
+        <input type="checkbox" id="productPublished" checked>
+        Publish this product on website
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" id="productSubmitButton">
+          Save Product
+        </button>
+
+        <button
+          type="button"
+          id="cancelProductEdit"
+          hidden
+        >
+          Cancel Edit
+        </button>
+      </div>
+
+      <p id="productMessage" role="status"></p>
+
+    </form>
+  </div>
+
+  <div class="management-card">
+    <h3>All Products</h3>
+    <div id="productsList">
+      Products will appear here.
+    </div>
+  </div>
+
+</section>
+
+
+    <section class="dashboard-section" id="panel-services">
+      <h2>Services Management</h2>
+      <p>Manage services offered by MS Enterprises.</p>
+      <div id="servicesContent"></div>
+    </section>
+
+    <section class="dashboard-section" id="panel-projects">
+      <h2>Projects Management</h2>
+      <p>Manage completed and upcoming projects.</p>
+      <div id="projectsContent"></div>
+    </section>
+
+    
+<section class="dashboard-section" id="panel-partners">
+  <h2>Clients & Partners Management</h2>
+  <p>Manage client logos displayed on your website.</p>
+
+  <div class="admin-card partners-form-card">
+    <h3 id="partnerFormTitle">Add New Client</h3>
+
+    <form id="partnerForm">
+      <input type="hidden" id="partnerId">
+
+      <div class="form-group">
+        <label for="partnerName">Client / Company Name</label>
+        <input type="text" id="partnerName" placeholder="Enter client name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="partnerWebsite">Website URL (Optional)</label>
+        <input type="url" id="partnerWebsite" placeholder="https://example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="partnerLogo">Client Logo (JPG, PNG, WEBP — Max 5MB)</label>
+        <input type="file" id="partnerLogo" accept="image/jpeg,image/png,image/webp">
+      </div>
+
+      <div id="partnerLogoPreview" class="partner-logo-preview"></div>
+
+      <div class="form-group">
+        <label for="partnerSortOrder">Display Order</label>
+        <input type="number" id="partnerSortOrder" value="0" min="0">
+      </div>
+
+      <label class="checkbox-label">
+        <input type="checkbox" id="partnerActive" checked>
+        Publish on Website
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" id="savePartnerBtn">Save Client</button>
+        <button type="button" id="cancelPartnerEdit" style="display:none;">Cancel</button>
+      </div>
+
+      <p id="partnerFormMessage"></p>
+    </form>
+  </div>
+
+  <div class="admin-card">
+    <h3>All Clients & Partners</h3>
+    <div id="partnersContent">
+      <p>Loading clients...</p>
+    </div>
+  </div>
+</section>
+
+    <section class="dashboard-section" id="panel-inquiries">
+      <h2>Contact Inquiries</h2>
+      <p>View messages received from your website visitors.</p>
+      <div id="inquiriesContent"></div>
+    </section>
+
+
+<section class="dashboard-section" id="panel-orders">
+
+  <h2>Orders & Payments</h2>
+
+  <p>
+    Manage customer orders, verify payments and approve software downloads.
+  </p>
+
+  <div class="management-card">
+    <h3>Customer Orders</h3>
+
+    <button type="button" id="refreshOrdersButton">
+      Refresh Orders
+    </button>
+
+    <div id="ordersContent">
+      Orders will appear here.
+    </div>
+  </div>
+
+</section>
+
+
+    
+<section class="dashboard-section" id="panel-settings">
+
+  <h2>Website Settings</h2>
+
+  <p>Customize your MS Enterprises website appearance and brand identity.</p>
+
+  <!-- THEME CUSTOMIZER -->
+
+  <div class="theme-settings-card">
+
+    <div class="theme-settings-heading">
+      <h3>Website Theme Customizer</h3>
+      <p>Choose your own website colors and preview your design.</p>
+    </div>
+
+    <div class="theme-settings-layout">
+
+      <!-- COLOR SETTINGS -->
+
+      <div class="theme-color-controls">
+
+        <div class="theme-color-field">
+          <label for="themePrimary">Primary Brand Color</label>
+          <input type="color" id="themePrimary" value="#002B60">
+        </div>
+
+        <div class="theme-color-field">
+          <label for="themeAccent">Accent Color</label>
+          <input type="color" id="themeAccent" value="#20C6C8">
+        </div>
+
+        <div class="theme-color-field">
+          <label for="themeBackground">Background Color</label>
+          <input type="color" id="themeBackground" value="#FFFFFF">
+        </div>
+
+        <div class="theme-color-field">
+          <label for="themeText">Text Color</label>
+          <input type="color" id="themeText" value="#172033">
+        </div>
+
+        <h4>Ready-made Color Themes</h4>
+
+        <div class="theme-presets">
+
+          <button type="button"
+            data-theme-preset="navy-turquoise">
+            Navy + Turquoise
+          </button>
+
+          <button type="button"
+            data-theme-preset="blue-purple">
+            Blue + Purple
+          </button>
+
+          <button type="button"
+            data-theme-preset="black-gold">
+            Black + Gold
+          </button>
+
+          <button type="button"
+            data-theme-preset="green-white">
+            Green + White
+          </button>
+
+        </div>
+
+        <div class="theme-action-buttons">
+
+          <button type="button" id="previewThemeButton">
+            Preview Theme
+          </button>
+
+          <button type="button" id="saveThemeButton">
+            Save Theme
+          </button>
+
+          <button type="button" id="resetThemeButton">
+            Reset Theme
+          </button>
+
+        </div>
+
+        <p id="themeSettingsMessage" role="status"></p>
+
+      </div>
+
+      <!-- LIVE PREVIEW -->
+
+      <div class="theme-preview-container">
+
+        <h4>Live Website Preview</h4>
+
+        <div id="themePreview" class="theme-preview">
+
+          <div class="theme-preview-header">
+            MS ENTERPRISES
+          </div>
+
+          <div class="theme-preview-content">
+            <span>YOUR BUSINESS. YOUR IDENTITY.</span>
+
+            <h2>BUILDING SMARTER DIGITAL SOLUTIONS</h2>
+
+            <p>
+              Professional software, websites and digital solutions.
+            </p>
+
+            <button type="button" id="themePreviewButton">
+              Explore Products
+            </button>
+
+          </div>
+
+          <div class="theme-preview-footer">
+            © MS Enterprises
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div id="settingsContent"></div>
+
+</section>
+
+
+<!-- =====================================
+     TESTIMONIALS MANAGEMENT
+===================================== -->
+
+<section class="dashboard-section" id="panel-testimonials">
+
+  <h2>Testimonials Management</h2>
+
+  <p>Manage customer reviews, ratings and success stories.</p>
+
+  <!-- ADD / EDIT TESTIMONIAL -->
+
+  <div class="management-card">
+
+    <h3 id="testimonialFormTitle">Add Customer Testimonial</h3>
+
+    <form id="testimonialForm">
+
+      <label for="testimonialCustomerName">Customer Name</label>
+      <input
+        type="text"
+        id="testimonialCustomerName"
+        maxlength="100"
+        placeholder="Enter customer name"
+        required
+      >
+
+      <label for="testimonialCompany">Company Name</label>
+      <input
+        type="text"
+        id="testimonialCompany"
+        maxlength="150"
+        placeholder="Enter company name"
+      >
+
+      <label for="testimonialDesignation">Designation</label>
+      <input
+        type="text"
+        id="testimonialDesignation"
+        maxlength="150"
+        placeholder="CEO / Director / Business Owner"
+      >
+
+      <label for="testimonialPhoto">Customer Photo URL</label>
+      <input
+        type="url"
+        id="testimonialPhoto"
+        placeholder="https://example.com/customer-photo.jpg"
+      >
+
+      <label for="testimonialRating">Customer Rating</label>
+      <select id="testimonialRating" required>
+        <option value="5">★★★★★ - 5 Stars</option>
+        <option value="4">★★★★☆ - 4 Stars</option>
+        <option value="3">★★★☆☆ - 3 Stars</option>
+        <option value="2">★★☆☆☆ - 2 Stars</option>
+        <option value="1">★☆☆☆☆ - 1 Star</option>
+      </select>
+
+      <label for="testimonialReview">Customer Review</label>
+      <textarea
+        id="testimonialReview"
+        rows="5"
+        maxlength="2000"
+        placeholder="Write genuine customer feedback..."
+        required
+      ></textarea>
+
+      <label for="testimonialSortOrder">Display Order</label>
+      <input
+        type="number"
+        id="testimonialSortOrder"
+        value="0"
+        min="0"
+      >
+
+      <label class="publish-option">
+        <input
+          type="checkbox"
+          id="testimonialPublished"
+        >
+        Publish on Website
+      </label>
+
+      <div class="form-actions">
+
+        <button type="submit" id="testimonialSubmitButton">
+          Save Testimonial
+        </button>
+
+        <button
+          type="button"
+          id="cancelTestimonialEdit"
+          hidden
+        >
+          Cancel Edit
+        </button>
+
+      </div>
+
+      <p id="testimonialMessage" role="status"></p>
+
+    </form>
+
+  </div>
+
+
+
+
+
+  <!-- EXISTING TESTIMONIALS -->
+
+  <div class="management-card">
+
+    <h3>Customer Testimonials</h3>
+
+    <div id="testimonialsList">
+      Loading testimonials...
+    </div>
+
+  </div>
+
+</section>
+
+<!-- TEAM MANAGEMENT SECTION -->
+<section class="dashboard-section" id="panel-team">
+
+  <h2>Team Management</h2>
+  <p>Manage the people behind MS Enterprises.</p>
+
+  <div class="admin-card">
+    <h3 id="teamFormTitle">Add New Team Member</h3>
+
+    <form id="teamForm">
+      <input type="hidden" id="teamId">
+
+      <div class="form-group">
+        <label for="teamName">Full Name</label>
+        <input type="text" id="teamName"
+          placeholder="Enter member name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="teamDesignation">Designation / Position</label>
+        <input type="text" id="teamDesignation"
+          placeholder="e.g. Software Developer" required>
+      </div>
+
+      <div class="form-group">
+        <label for="teamBio">Short Description (Optional)</label>
+        <textarea id="teamBio"
+          placeholder="Write a short introduction..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="teamPhoto">Profile Photo (JPG, PNG, WEBP — Max 5MB)</label>
+        <input type="file" id="teamPhoto"
+          accept="image/jpeg,image/png,image/webp">
+      </div>
+
+      <div id="teamPhotoPreview"></div>
+
+      <div class="form-group">
+        <label for="teamSortOrder">Display Order</label>
+        <input type="number" id="teamSortOrder" value="0" min="0">
+      </div>
+
+      <label class="checkbox-label">
+        <input type="checkbox" id="teamActive" checked>
+        Publish on Website
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" id="saveTeamBtn">Save Team Member</button>
+        <button type="button" id="cancelTeamEdit" style="display:none;">
+          Cancel
+        </button>
+      </div>
+
+      <p id="teamFormMessage"></p>
+    </form>
+  </div>
+
+  <div class="admin-card">
+    <h3>All Team Members</h3>
+    <div id="teamContent">
+      <p>Loading team members...</p>
+    </div>
+  </div>
+
+</section>
+
+  </main>
+</section>
+
+
+
+
+  <!-- Supabase JavaScript Library -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/theme.js"></script>
+
+  <!-- Our Admin JavaScript -->
+  <script src="assets/js/admin.js"></script>
+
+</body>
+</html>
+

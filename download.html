@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Secure software downloads from MS Enterprises.">
+
+  <link rel="icon" type="image/webp" href="assets/images/ms-enterprises-logo.webp">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <title>My Downloads | MS Enterprises</title>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <img
+          src="assets/images/ms-enterprises-logo.webp"
+          alt="MS Enterprises"
+        >
+      </a>
+
+      <a class="start-button" href="index.html">
+        Back to Website
+      </a>
+    </div>
+  </header>
+
+  <main class="download-page">
+
+    <section class="download-card">
+
+      <span class="eyebrow">— Customer Download Portal</span>
+
+      <h1>MY DOWNLOADS</h1>
+
+      <p>
+        Enter your order number and private access token
+        to access your purchased software.
+      </p>
+
+      <form id="downloadForm">
+
+        <label for="downloadOrderNumber">
+          Order Number
+        </label>
+
+        <input
+          type="text"
+          id="downloadOrderNumber"
+          placeholder="Example: MSE-123456789"
+          required
+          maxlength="100"
+        >
+
+        <label for="downloadAccessToken">
+          Private Access Token
+        </label>
+
+        <input
+          type="password"
+          id="downloadAccessToken"
+          placeholder="Enter your 64-character token"
+          required
+          minlength="64"
+          maxlength="64"
+          pattern="[a-fA-F0-9]{64}"
+        >
+
+        <button type="submit" id="downloadSubmitButton">
+          Verify & Get Download
+        </button>
+
+      </form>
+
+      <p id="downloadMessage" role="status"></p>
+
+      <div id="downloadResult" hidden></div>
+
+      <div class="download-security-note">
+        Keep your private access token safe.
+        Never share it with anyone.
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="copyright">
+      © 2026 MS Enterprises - All Rights Reserved.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/download.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Track your MS Enterprises software order and payment status.">
+
+  <link rel="icon" type="image/webp" href="assets/images/ms-emblem.webp">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <title>Order Status | MS Enterprises</title>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <img
+          src="assets/images/ms-enterprises-logo.webp"
+          alt="MS Enterprises"
+        >
+      </a>
+
+      <a class="start-button" href="index.html">
+        Back to Website
+      </a>
+    </div>
+  </header>
+
+  <main class="order-status-page">
+
+    <section class="order-status-card">
+
+      <span class="eyebrow">— Customer Order Tracking</span>
+
+      <h1>CHECK YOUR ORDER</h1>
+
+      <p>
+        Enter your order number and private access token
+        to check your payment and download status.
+      </p>
+
+      <form id="orderStatusForm">
+
+        <label for="statusOrderNumber">
+          Order Number
+        </label>
+
+        <input
+          type="text"
+          id="statusOrderNumber"
+          placeholder="Enter your order number"
+          maxlength="100"
+          required
+        >
+
+        <label for="statusAccessToken">
+          Private Access Token
+        </label>
+
+        <input
+          type="password"
+          id="statusAccessToken"
+          placeholder="Enter your 64-character token"
+          minlength="64"
+          maxlength="64"
+          pattern="[a-fA-F0-9]{64}"
+          required
+        >
+
+        <button type="submit" id="statusSubmitButton">
+          Check Order Status
+        </button>
+
+      </form>
+
+      <p id="orderStatusMessage" role="status"></p>
+
+      <div id="orderStatusResult" hidden></div>
+
+      <div class="download-security-note">
+        Your access token is private. Never share it with anyone.
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="copyright">
+      © 2026 MS Enterprises - All Rights Reserved.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/order-status.js"></script>
+
+</body>
+</html>
