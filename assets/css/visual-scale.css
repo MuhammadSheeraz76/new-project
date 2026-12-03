@@ -1,0 +1,1136 @@
+/* ==========================================
+   MS ENTERPRISES - PREMIUM VISUAL SCALE
+   Reference-led layout, type and spacing
+========================================== */
+
+:root {
+  --ms-scale-content: 1400px;
+  --ms-scale-gutter: 4%;
+  --ms-section-space: clamp(76px, 8vw, 118px);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  font-family: "Manrope", "DM Sans", Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+/* Keep the navigation compact but use the available page width. */
+.nav-wrap {
+  width: min(94%, var(--ms-scale-content));
+  max-width: var(--ms-scale-content);
+  margin-inline: auto;
+}
+
+.main-nav {
+  gap: clamp(20px, 2.1vw, 34px);
+  font-size: clamp(13px, 1vw, 15px);
+}
+
+.start-button {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  font-size: 15px;
+}
+
+/* HERO - large brand banner and clear first impression. */
+.hero {
+  width: 100%;
+  height: clamp(700px, 61vw, 790px);
+  min-height: 680px;
+}
+
+.hero-grid {
+  background-size: 72px 72px;
+}
+
+.hero-band {
+  top: clamp(175px, 15vw, 220px);
+  height: clamp(205px, 17vw, 238px);
+  gap: clamp(22px, 3vw, 52px);
+}
+
+.hero-side {
+  font-size: clamp(58px, 6.7vw, 104px);
+  letter-spacing: clamp(-5px, -0.35vw, -2px);
+}
+
+.hero-right {
+  font-size: clamp(48px, 5.8vw, 88px);
+  letter-spacing: clamp(-4px, -0.25vw, -1px);
+}
+
+.hero-emblem {
+  width: clamp(205px, 19vw, 258px);
+  height: clamp(205px, 19vw, 258px);
+  flex-basis: clamp(205px, 19vw, 258px);
+}
+
+.hero-copy {
+  top: clamp(465px, 38vw, 520px);
+  padding-inline: 20px;
+}
+
+.hero-copy p {
+  max-width: 780px;
+  margin: 0 auto 28px;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.7;
+}
+
+.explore-button,
+.products-button {
+  min-height: 58px;
+  padding: 7px 27px 7px 8px;
+  gap: 15px;
+  border-radius: 11px;
+  font-size: clamp(15px, 1.15vw, 17px);
+}
+
+.button-arrow {
+  width: 46px;
+  min-width: 46px;
+  height: 46px;
+  font-size: 25px;
+}
+
+/* Common section label and heading scale. */
+.eyebrow,
+.ms-testimonial-eyebrow {
+  font-size: clamp(13px, 1.05vw, 16px);
+  letter-spacing: 1.4px;
+}
+
+.section-heading {
+  width: min(100%, 960px);
+  margin: 0 auto clamp(44px, 5vw, 68px);
+  text-align: center;
+}
+
+.section-heading h2 {
+  font-size: clamp(40px, 4.5vw, 64px);
+  line-height: 1.08;
+  letter-spacing: clamp(-2.4px, -0.16vw, -1px);
+  font-weight: 850;
+}
+
+.section-heading p {
+  max-width: 820px;
+  margin: 18px auto 0;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.75;
+}
+
+/* Trusted clients - wider strip with enough logo breathing room. */
+.trusted-clients-strip {
+  width: min(92%, var(--ms-scale-content));
+  max-width: var(--ms-scale-content);
+  min-height: 158px;
+  margin: 38px auto 78px;
+  padding: 22px 30px;
+  gap: clamp(22px, 3vw, 42px);
+  border-radius: 15px;
+}
+
+.trusted-label {
+  flex: 0 0 205px;
+  min-height: 92px;
+  margin-left: 0;
+  padding: 16px 20px;
+}
+
+.trusted-label span {
+  font-size: 12px;
+}
+
+.trusted-label strong {
+  font-size: clamp(16px, 1.4vw, 19px);
+  letter-spacing: 1px;
+}
+
+.trusted-logo-group {
+  gap: clamp(38px, 4vw, 68px);
+  padding-right: clamp(38px, 4vw, 68px);
+}
+
+.trusted-logo-item {
+  width: clamp(150px, 14vw, 200px);
+  height: 112px;
+  flex-basis: clamp(150px, 14vw, 200px);
+}
+
+.trusted-logo-item img {
+  max-width: 94%;
+  max-height: 100px;
+  object-fit: contain;
+}
+
+/* Featured products - wide container and substantial cards. */
+.products-section {
+  width: min(92%, var(--ms-scale-content));
+  max-width: var(--ms-scale-content);
+  margin: 0 auto;
+  padding: 28px 0 88px;
+}
+
+.product-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  background: transparent;
+  border: 0;
+}
+
+.product-card,
+.digital-product-card {
+  min-width: 0;
+  min-height: 590px;
+  padding: clamp(26px, 2.5vw, 36px);
+  border: 1px solid var(--ms-border, #e2e8f0);
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 43, 96, 0.055);
+  transition:
+    transform 0.35s cubic-bezier(.2,.7,.2,1),
+    box-shadow 0.35s ease,
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.product-card:hover,
+.digital-product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 42px rgba(0, 43, 96, 0.12);
+}
+
+.product-tag {
+  font-size: 11px;
+  padding: 7px 10px;
+  letter-spacing: 0.5px;
+}
+
+.card-description {
+  min-height: 104px;
+  margin: 20px 0 12px;
+  font-size: clamp(15px, 1.12vw, 17px);
+  line-height: 1.7;
+  font-weight: 600;
+}
+
+.product-visual {
+  height: 190px;
+  margin: 10px 0 20px;
+}
+
+.pos-device {
+  transform: scale(1.12);
+  transform-origin: center;
+}
+
+.browser-window {
+  transform: scale(1.1);
+  transform-origin: center;
+}
+
+.software-orbit {
+  width: 92px;
+  height: 92px;
+  display: grid;
+  place-items: center;
+  font-size: 42px;
+}
+
+.product-card h3,
+.digital-product-card h3 {
+  margin: 10px 0 25px;
+  font-size: clamp(21px, 1.8vw, 27px);
+  line-height: 1.2;
+  letter-spacing: -0.7px;
+  font-weight: 850;
+}
+
+.product-card ul {
+  padding-left: 17px;
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 2;
+}
+
+.product-card ul li {
+  padding-left: 2px;
+}
+
+.digital-store-section {
+  width: 100%;
+  padding: var(--ms-section-space) 0;
+}
+
+.digital-store-section .section-heading {
+  width: min(92%, 960px);
+}
+
+#digitalProductGrid {
+  width: min(92%, var(--ms-scale-content));
+  max-width: var(--ms-scale-content);
+  margin-inline: auto;
+}
+
+/* Mission - preserve the existing animated CSS illustrations. */
+.mission-section {
+  width: 100%;
+  min-height: 550px;
+  height: auto;
+  padding: clamp(90px, 9vw, 130px) 6%;
+}
+
+.mission-center {
+  width: min(100%, 980px);
+  padding: 20px;
+}
+
+.mission-center h2 {
+  margin: 22px 0 24px;
+  font-size: clamp(44px, 5.1vw, 68px);
+  line-height: 1.08;
+  letter-spacing: clamp(-2.5px, -0.18vw, -1px);
+  font-weight: 850;
+}
+
+.mission-center p {
+  max-width: 800px;
+  font-size: clamp(17px, 1.45vw, 20px);
+  line-height: 1.8;
+}
+
+.decor-chip {
+  left: 7%;
+  top: 12%;
+  padding: 28px;
+  font-size: 34px;
+}
+
+.decor-ring {
+  right: 7%;
+  top: 12%;
+  width: 125px;
+  height: 125px;
+  border-width: 18px;
+}
+
+.mission-bot {
+  left: 15%;
+  bottom: 7%;
+  transform-origin: center;
+}
+
+.mission-sun {
+  right: 9%;
+  bottom: 7%;
+  width: 112px;
+  height: 112px;
+}
+
+/* Team section - wider content and more readable profile rows/cards. */
+.team-section {
+  padding: var(--ms-section-space) 4%;
+}
+
+.team-section-heading {
+  width: min(100%, 950px);
+  max-width: 950px;
+  margin: 0 auto clamp(42px, 4.5vw, 65px);
+}
+
+.team-section-heading .eyebrow {
+  font-size: clamp(13px, 1.05vw, 16px);
+  letter-spacing: 1.5px;
+}
+
+.team-section-heading h2 {
+  font-size: clamp(42px, 4.5vw, 62px);
+  line-height: 1.08;
+  letter-spacing: -1.8px;
+}
+
+.team-section-heading p {
+  max-width: 780px;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.75;
+}
+
+.public-team-grid {
+  width: min(100%, 1360px);
+  max-width: 1360px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(35px, 5vw, 75px);
+  row-gap: 12px;
+}
+
+.team-member-card {
+  gap: 24px;
+  padding: 25px 0;
+}
+
+.team-member-photo {
+  flex-basis: 104px;
+  width: 104px;
+  height: 104px;
+  font-size: 38px;
+}
+
+.team-member-details h3 {
+  font-size: clamp(21px, 1.7vw, 25px);
+  line-height: 1.25;
+}
+
+.team-member-designation {
+  font-size: 14px;
+  letter-spacing: 0.8px;
+}
+
+.team-member-bio {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* Testimonials - wider two-column arrangement and more prominent content. */
+.ms-testimonials-section {
+  padding: var(--ms-section-space) 4.5%;
+}
+
+.ms-testimonials-heading,
+.ms-testimonials-layout {
+  width: min(100%, var(--ms-scale-content));
+  max-width: var(--ms-scale-content);
+}
+
+.ms-testimonials-heading {
+  margin-bottom: clamp(48px, 5vw, 72px);
+}
+
+.ms-testimonial-eyebrow {
+  margin-bottom: 20px;
+}
+
+.ms-testimonials-heading h2 {
+  max-width: 1060px;
+  font-size: clamp(42px, 4.6vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+}
+
+.ms-testimonials-layout {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(50px, 6vw, 92px);
+}
+
+.ms-testimonial-artwork {
+  height: clamp(225px, 20vw, 280px);
+  margin-bottom: 18px;
+}
+
+.ms-testimonial-artwork img {
+  width: clamp(250px, 22vw, 310px);
+  height: clamp(220px, 20vw, 285px);
+}
+
+.ms-artwork-glow {
+  width: clamp(270px, 25vw, 340px);
+  height: clamp(190px, 19vw, 250px);
+}
+
+.ms-testimonial-rating {
+  gap: 10px;
+  margin: 16px 0 25px;
+}
+
+.ms-testimonial-rating strong {
+  font-size: clamp(29px, 2.6vw, 36px);
+}
+
+.ms-rating-star {
+  font-size: 25px;
+}
+
+.ms-review-count {
+  font-size: clamp(14px, 1.1vw, 16px);
+}
+
+.ms-testimonials-intro h3 {
+  font-size: clamp(34px, 3.35vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -1.2px;
+}
+
+.ms-testimonial-controls {
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.ms-testimonial-controls button {
+  width: 56px;
+  height: 56px;
+  font-size: 25px;
+}
+
+.ms-testimonial-card {
+  min-height: 390px;
+  padding: clamp(40px, 4vw, 62px);
+  border-radius: 18px;
+}
+
+.ms-testimonial-quote-symbol {
+  margin-bottom: 34px;
+  font-size: 82px;
+}
+
+.ms-testimonial-card p {
+  max-width: 610px;
+  font-size: clamp(19px, 1.65vw, 23px);
+  line-height: 1.7;
+}
+
+.ms-testimonial-card h3 {
+  margin-top: 34px;
+  font-size: clamp(20px, 1.6vw, 23px);
+}
+
+/* CTA / contact - stronger headline and enough room for the illustration. */
+.cta-section {
+  width: min(92%, var(--ms-scale-content));
+  max-width: var(--ms-scale-content);
+  min-height: 520px;
+  margin: 0 auto;
+  padding: 90px 0 105px;
+  column-gap: clamp(35px, 5vw, 75px);
+}
+
+.cta-copy h2 {
+  font-size: clamp(46px, 4.8vw, 68px);
+  line-height: 1.08;
+  letter-spacing: -2.2px;
+  font-weight: 850;
+}
+
+.cta-copy p {
+  margin-top: 18px;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.75;
+}
+
+.email-form {
+  width: 100%;
+  max-width: 560px;
+  min-height: 66px;
+  margin-top: 30px;
+}
+
+.email-form input {
+  font-size: 16px;
+}
+
+.email-form button {
+  min-height: 50px;
+  padding: 12px 21px;
+  font-size: 16px;
+}
+
+.wire-art {
+  min-height: 380px;
+  height: 100%;
+}
+
+/* Footer - wider columns, readable links, original logo unchanged. */
+.footer-columns {
+  width: min(92%, var(--ms-scale-content));
+  max-width: var(--ms-scale-content);
+  min-height: 300px;
+  padding: 78px 0 58px;
+  gap: clamp(28px, 4vw, 58px);
+}
+
+.footer-columns h3 {
+  margin-bottom: 22px;
+  font-size: 22px;
+}
+
+.footer-columns a,
+.footer-columns p {
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.footer-brand img {
+  width: 104px;
+  height: 104px;
+}
+
+.copyright {
+  padding: 27px 15px;
+  font-size: 15px;
+}
+
+/* Consistent focus and anchor spacing. */
+section[id],
+footer[id] {
+  scroll-margin-top: 84px;
+}
+
+.explore-button:focus-visible,
+.products-button:focus-visible,
+.start-button:focus-visible,
+.email-form button:focus-visible,
+.main-nav a:focus-visible {
+  outline: 3px solid var(--ms-accent, #20C6C8);
+  outline-offset: 4px;
+}
+
+/* DARK MODE - preserve legibility with the existing theme toggle. */
+body.dark .trusted-clients-strip,
+body.dark .trusted-label {
+  background: #102438;
+  border-color: #2d465d;
+}
+
+body.dark .product-card,
+body.dark .digital-product-card {
+  background: #102438;
+  border-color: #2d465d;
+  color: #edf5fa;
+}
+
+body.dark .product-card h3,
+body.dark .team-section-heading h2,
+body.dark .team-member-details h3 {
+  color: #ffffff;
+}
+
+body.dark .card-description,
+body.dark .product-card ul,
+body.dark .team-section-heading p,
+body.dark .team-member-bio {
+  color: #cbd8e3;
+}
+
+body.dark .team-section {
+  background: #0e2034;
+}
+
+body.dark .team-member-card {
+  border-bottom-color: #2b4358;
+}
+
+body.dark .ms-testimonial-card {
+  background: #17293b;
+  border-color: #284158;
+  border-top-color: var(--ms-accent);
+}
+
+body.dark .cta-section {
+  color: #ffffff;
+}
+
+/* TABLET */
+@media (max-width: 1050px) {
+  .nav-wrap {
+    width: 94%;
+  }
+
+  .main-nav {
+    gap: 15px;
+    margin-left: 20px;
+  }
+
+  .hero-side {
+    font-size: clamp(46px, 6vw, 68px);
+  }
+
+  .hero-right {
+    font-size: clamp(39px, 5vw, 60px);
+  }
+
+  .hero-emblem {
+    width: 185px;
+    height: 185px;
+    flex-basis: 185px;
+  }
+
+  .products-section,
+  #digitalProductGrid {
+    width: 94%;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-card,
+  .digital-product-card {
+    min-height: 550px;
+  }
+
+  .public-team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ms-testimonials-layout {
+    gap: 38px;
+  }
+
+  .ms-testimonial-card {
+    min-height: 360px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+  .hero {
+    height: 565px;
+    min-height: 565px;
+  }
+
+  .hero-grid {
+    background-size: 48px 48px;
+  }
+
+  .hero-band {
+    top: 126px;
+    height: 132px;
+    width: 100%;
+    gap: 5px;
+    padding: 0 10px;
+  }
+
+  .hero-left {
+    font-size: clamp(23px, 6.2vw, 31px);
+    letter-spacing: -1.1px;
+  }
+
+  .hero-right {
+    font-size: clamp(18px, 5vw, 25px);
+    letter-spacing: -0.8px;
+  }
+
+  .hero-emblem {
+    width: clamp(86px, 25vw, 105px);
+    height: clamp(86px, 25vw, 105px);
+    flex-basis: clamp(86px, 25vw, 105px);
+    border-radius: 15px;
+  }
+
+  .hero-copy {
+    top: 295px;
+    padding-inline: 18px;
+  }
+
+  .hero-copy p {
+    margin-bottom: 22px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .hero-cta {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .explore-button,
+  .products-button {
+    min-height: 52px;
+    padding-right: 17px;
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  .button-arrow {
+    width: 39px;
+    min-width: 39px;
+    height: 39px;
+    font-size: 21px;
+  }
+
+  .trusted-clients-strip {
+    width: calc(100% - 28px);
+    min-height: auto;
+    margin: 22px auto 45px;
+    padding: 17px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .trusted-label {
+    width: 100%;
+    flex: none;
+    min-height: auto;
+    margin: 0;
+    padding: 0 0 13px;
+    border: 0;
+    border-bottom: 1px solid #dce5ee;
+  }
+
+  .trusted-label strong {
+    font-size: 16px;
+  }
+
+  .trusted-marquee {
+    width: 100%;
+  }
+
+  .trusted-logo-group {
+    gap: 32px;
+    padding-right: 32px;
+  }
+
+  .trusted-logo-item {
+    width: 130px;
+    height: 76px;
+    flex-basis: 130px;
+  }
+
+  .trusted-logo-item img {
+    max-width: 125px;
+    max-height: 70px;
+  }
+
+  .products-section,
+  #digitalProductGrid {
+    width: calc(100% - 30px);
+  }
+
+  .products-section {
+    padding: 22px 0 62px;
+  }
+
+  .section-heading {
+    width: calc(100% - 30px);
+    margin-bottom: 35px;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(31px, 8vw, 40px);
+    letter-spacing: -1.1px;
+  }
+
+  .section-heading p {
+    font-size: 15px;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .product-card,
+  .digital-product-card {
+    min-height: 0;
+    padding: 25px 22px 28px;
+  }
+
+  .card-description {
+    min-height: 0;
+    font-size: 15px;
+  }
+
+  .product-visual {
+    height: 175px;
+  }
+
+  .product-card h3,
+  .digital-product-card h3 {
+    font-size: 23px;
+  }
+
+  .mission-section {
+    min-height: 480px;
+    padding: 85px 15px;
+  }
+
+  .mission-center {
+    padding: 18px 10px;
+  }
+
+  .mission-center h2 {
+    margin: 17px 0;
+    font-size: clamp(30px, 8vw, 39px);
+    letter-spacing: -1px;
+  }
+
+  .mission-center p {
+    padding: 0 7px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .decor-chip {
+    left: 5%;
+    top: 5%;
+    padding: 13px 16px;
+    font-size: 20px;
+  }
+
+  .decor-ring {
+    right: 4%;
+    top: 6%;
+    width: 58px;
+    height: 58px;
+    border-width: 10px;
+  }
+
+  .mission-bot {
+    left: 7%;
+    bottom: 5%;
+    width: 72px;
+    height: 72px;
+  }
+
+  .mission-sun {
+    right: 6%;
+    bottom: 6%;
+    width: 62px;
+    height: 62px;
+  }
+
+  .team-section {
+    padding: 70px 18px;
+  }
+
+  .team-section-heading {
+    margin-bottom: 34px;
+  }
+
+  .team-section-heading h2 {
+    font-size: clamp(30px, 8vw, 40px);
+    letter-spacing: -1px;
+  }
+
+  .team-section-heading p {
+    font-size: 15px;
+  }
+
+  .public-team-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .team-member-card {
+    gap: 16px;
+    padding: 20px 0;
+  }
+
+  .team-member-photo {
+    flex-basis: 76px;
+    width: 76px;
+    height: 76px;
+    font-size: 28px;
+  }
+
+  .team-member-details h3 {
+    font-size: 19px;
+  }
+
+  .team-member-designation {
+    font-size: 12px;
+  }
+
+  .team-member-bio {
+    font-size: 14px;
+  }
+
+  .ms-testimonials-section {
+    padding: 70px 18px;
+  }
+
+  .ms-testimonials-heading {
+    margin-bottom: 34px;
+  }
+
+  .ms-testimonials-heading h2 {
+    font-size: clamp(31px, 8vw, 41px);
+    letter-spacing: -1.1px;
+  }
+
+  .ms-testimonials-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .ms-testimonials-intro {
+    padding: 0;
+  }
+
+  .ms-testimonial-artwork {
+    height: 175px;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+
+  .ms-testimonial-artwork img {
+    width: 190px;
+    height: 170px;
+    max-width: 85%;
+  }
+
+  .ms-artwork-glow {
+    left: 50%;
+    width: 220px;
+    height: 150px;
+    transform: translateX(-50%);
+  }
+
+  .ms-testimonial-rating {
+    margin: 10px 0 18px;
+  }
+
+  .ms-testimonial-rating strong {
+    font-size: 28px;
+  }
+
+  .ms-testimonials-intro h3 {
+    font-size: clamp(29px, 7.5vw, 36px);
+  }
+
+  .ms-testimonial-controls {
+    margin-top: 20px;
+  }
+
+  .ms-testimonial-controls button {
+    width: 48px;
+    height: 48px;
+  }
+
+  .ms-testimonial-card {
+    min-height: 300px;
+    padding: 38px 24px;
+  }
+
+  .ms-testimonial-quote-symbol {
+    margin-bottom: 23px;
+    font-size: 60px;
+  }
+
+  .ms-testimonial-card p {
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  .ms-testimonial-card h3 {
+    margin-top: 24px;
+    font-size: 19px;
+  }
+
+  .cta-section {
+    width: calc(100% - 36px);
+    min-height: 0;
+    grid-template-columns: 1fr;
+    padding: 70px 0;
+  }
+
+  .cta-copy h2 {
+    font-size: clamp(33px, 8vw, 43px);
+    letter-spacing: -1.3px;
+  }
+
+  .cta-copy p {
+    font-size: 15px;
+  }
+
+  .email-form {
+    min-height: 58px;
+    padding-left: 10px;
+    gap: 5px;
+  }
+
+  .email-form button {
+    min-height: 44px;
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+
+  .wire-art {
+    min-height: 190px;
+    height: 190px;
+  }
+
+  .footer-columns {
+    width: calc(100% - 36px);
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 20px;
+    padding: 52px 0 38px;
+  }
+
+  .footer-columns h3 {
+    font-size: 18px;
+  }
+
+  .footer-columns a,
+  .footer-columns p {
+    font-size: 14px;
+  }
+
+  .footer-brand img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .copyright {
+    font-size: 12px;
+    padding: 21px 12px;
+  }
+}
+
+@media (max-width: 390px) {
+  .hero-left {
+    font-size: 22px;
+  }
+
+  .hero-right {
+    font-size: 18px;
+  }
+
+  .hero-emblem {
+    width: 82px;
+    height: 82px;
+    flex-basis: 82px;
+  }
+
+  .footer-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Respect operating-system reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .product-card,
+  .digital-product-card,
+  .explore-button,
+  .products-button,
+  .button-arrow,
+  .team-member-photo img {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .product-card:hover,
+  .digital-product-card:hover,
+  .explore-button:hover,
+  .products-button:hover {
+    transform: none !important;
+  }
+}
